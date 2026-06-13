@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Spatial Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <svg style="display:none;">
+        <filter id="noiseFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+        </filter>
+    </svg>
+    <!-- Full-bleed blurred background of the active screenshot -->
+    <div id="ambient-bg"></div>
+
+    <div class="hud-overlay">
+        <!-- Top Command Bar -->
+        <div class="glass-panel command-bar">
+            <button id="theme-toggle" class="cyber-btn" style="position:absolute; top:20px; right:20px; z-index:1000;">🌓</button>
+            <div class="command-prompt">A.I. ></div>
+            <textarea id="query-input" rows="2" placeholder="Enter a command for the agent... (e.g. Find the cheapest PS5 on eBay)"></textarea>
+            <div id="telemetry-widget" class="telemetry-widget" style="display: none;">
+                <div class="stat"><span class="label">TOKENS</span><span class="value" id="tk-val">0</span></div>
+                <div class="stat"><span class="label">COST</span><span class="value" id="cost-val">$0.0000</span></div>
+            </div>
+            <button id="run-query-btn" class="cyber-btn-rect">EXECUTE</button>
+            <button id="cancel-query-btn" class="cyber-btn-rect hidden" style="background: rgba(255,50,50,0.2); border-color: #ff3333; color: #ff3333; display: none;">CANCEL</button>
+        </div>
+
+        <div id="execution-overlay" class="execution-overlay hidden">
+            <div class="execution-header">
+                <div class="spinner"></div>
+                <div class="execution-text">AGENT IS EXECUTING PROTOCOLS...</div>
+            </div>
+            <div class="terminal-box" id="execution-terminal">
+                <!-- Live logs will stream here -->
+            </div>
+        </div>
+
+        <!-- Top Left: Workflow Map -->
+        <div class="glass-panel top-left-panel">
+            <div class="panel-header">
+                <div class="dot"></div> OVERSEER SYSTEM
+            </div>
+            <select id="session-select" class="cyber-select"></select>
+            <div id="dag-horizontal" class="dag-track"></div>
+        </div>
+
+        <!-- Center: Browser Display -->
+        <div class="main-display">
+            <div class="browser-frame">
+                <div class="browser-bar">
+                    <i></i><i></i><i></i> <span class="url-bar" id="hud-url">Waiting for link...</span>
+                </div>
+                <div class="canvas-wrapper">
+                    <img id="browser-img" src="" style="opacity: 0">
+                    <div id="hud-loader" class="loader">SELECT NODE TO BEGIN</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Telemetry / Thoughts -->
+        <div class="glass-panel right-panel">
+            <div class="panel-header">TELEMETRY</div>
+            <div id="telemetry-feed" class="feed">
+                <!-- Action cards populate here -->
+            </div>
+        </div>
+
+        <!-- Bottom: Playback Scrubber -->
+        <div class="glass-panel bottom-panel hidden" id="playback-panel">
+            <div class="scrubber-track">
+                <button id="btn-prev" class="cyber-btn">&lt;</button>
+                <div class="timeline-dots" id="timeline-dots"></div>
+                <button id="btn-next" class="cyber-btn">&gt;</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js?v=2"></script>
+</body>
+</html>
